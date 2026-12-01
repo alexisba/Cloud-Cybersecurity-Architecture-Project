@@ -6,7 +6,9 @@ The project will be organized in the below way to cover most of the topics relat
 ## 🗺️ Project Roadmap
 
 **✅ Phase 1 — Application and Infrastructure Baseline**<br>
-AWS, Terraform, ThingsBoard, PostgreSQL, Microsoft Entra ID, multi-tenancy, 160 IoT devices and synthetic telemetry.
+- AWS Terraform infrastructure building (VPC, Subnets, Routing tables, Security Groups, NAT Gateway, IGW, EC2 instance and RDS for PostgreSQL)
+- ThingsBoard deployment, PostgreSQL,
+- Microsoft Entra ID OIDC Integration, multi-tenancy, 160 IoT devices and synthetic telemetry.
 
 **🖥️ Phase 2 — Complete Business and Technology Scope**<br>
 Functional authorization validation, business processes, user profiles, VDI and endpoint requirements. Determine which components must be included in threat modelling.
