@@ -1,0 +1,47 @@
+{
+  "AWS Labs": {
+    "api_key_env": "TB_AWSLABS_API_KEY",
+    "customers": [
+      {
+        "name": "Data Center Bogotá",
+        "prefix": "DC-BOG",
+        "device_type": "datacenter",
+        "count": 10
+      }
+    ]
+  },
+  "Smart Buildings": {
+    "api_key_env": "TB_SMARTBUILDINGS_API_KEY",
+    "customers": [
+      {
+        "name": "Building North",
+        "prefix": "BLD-NORTH",
+        "device_type": "smartbuilding",
+        "count": 25
+      },
+      {
+        "name": "Building South",
+        "prefix": "BLD-SOUTH",
+        "device_type": "smartbuilding",
+        "count": 25
+      }
+    ]
+  },
+  "Industrial IoT": {
+    "api_key_env": "TB_INDUSTRIALIOT_API_KEY",
+    "customers": [
+      {
+        "name": "Manufacturing Plant A",
+        "prefix": "PLANT-A",
+        "device_type": "industrial",
+        "count": 50
+      },
+      {
+        "name": "Manufacturing Plant B",
+        "prefix": "PLANT-B",
+        "device_type": "industrial",
+        "count": 50
+      }
+    ]
+  }
+}
