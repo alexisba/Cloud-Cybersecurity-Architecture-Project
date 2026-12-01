@@ -19,3 +19,13 @@ output "rds_secret_arn" {
   description = "RDS managed master credentials secret ARN"
   value       = aws_db_instance.postgresql.master_user_secret[0].secret_arn
 }
+
+output "ec2_instance_id" {
+  description = "ThingsBoard EC2 instance ID"
+  value       = aws_instance.thingsboard.id
+}
+
+output "ec2_private_ip" {
+  description = "ThingsBoard EC2 private IP"
+  value       = aws_instance.thingsboard.private_ip
+}
