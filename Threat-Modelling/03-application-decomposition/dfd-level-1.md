@@ -1,87 +1,94 @@
 # ThingsBoard - DFD Level 1
 
 ```mermaid
+
 flowchart TB
 
-    subgraph USERS["TB01 - External Users"]
+    %% EXTERNAL ENTITIES
+
+    subgraph TB01["TB01 - External Users"]
         U["E1 - System Admin<br/>E2 - Tenant Admin<br/>E3 - Customer User<br/>E6 - API Client"]
     end
 
-    subgraph IDP["TB04 - Identity Provider"]
-        ENTRA["E7 - Microsoft Entra ID"]
+    subgraph TB02["TB02 - IoT Environment"]
+        IOT["E4 - IoT Devices<br/>E5 - IoT Gateway"]
     end
 
-    subgraph APP["TB03 - ThingsBoard CE"]
+    %% APPLICATION PROCESSES
 
-        P1(["1.0<br/>Identity and Access Management"])
+    subgraph TB03["TB03 - ThingsBoard CE"]
 
-        P2(["2.0<br/>Tenant and Entity Management"])
+        P1(["1.0<br/>Identity and<br/>Access Management"])
 
-        P3(["3.0<br/>Dashboards and REST API"])
+        P2(["2.0<br/>Tenant, Customer<br/>and Asset Management"])
 
-        P4(["4.0<br/>Device Communication"])
+        P3(["3.0<br/>Dashboards and<br/>REST API"])
 
-        P5(["5.0<br/>Queue and Rule Engine"])
+        P4(["4.0<br/>Telemetry and<br/>RPC Management"])
 
-        P6(["6.0<br/>Alarm and Notification Management"])
+        P5(["5.0<br/>Rule Engine and<br/>Alarm Management"])
 
+        P1 -->|"Authorized session"| P3
+        P3 <-->|"Management requests"| P2
+        P3 <-->|"Telemetry / Control"| P4
+        P4 <-->|"Messages / Commands"| P5
     end
 
-    subgraph IOT["TB02 - IoT Environment"]
-        DEV["E4 - IoT Devices<br/>E5 - IoT Gateway"]
+    %% DATA STORES
+
+    subgraph TB04["TB04 - RDS PostgreSQL"]
+
+        D1[("D1<br/>Users and Roles")]
+
+        D2[("D2<br/>Entities and<br/>Device Credentials")]
+
+        D3[("D3<br/>Telemetry and Alarms")]
+
+        D4[("D4<br/>Configurations<br/>and Audit Logs")]
     end
 
-    subgraph DB["TB06 - RDS PostgreSQL"]
-        D1[("D1 - Identities and Permissions")]
-        D2[("D2 - Entities and Configuration")]
-        D3[("D3 - Telemetry and Events")]
+    %% EXTERNAL INTEGRATIONS
+
+    subgraph TB05["TB05 - External Services"]
+        SVC["E7 - Email<br/>E8 - SMS<br/>E9 - Slack / Teams<br/>E10 - Webhooks"]
     end
 
-    subgraph EXT["TB05 - External Integrations"]
-        SVC["E8 - Email<br/>E9 - SMS<br/>E10 - Slack / Teams<br/>E11 - Webhooks<br/>E12 - AI Model"]
-    end
+    %% EXTERNAL DATA FLOWS
 
-    U <-->|Credentials / Sessions| P1
-    ENTRA <-->|OIDC / Tokens| P1
+    U <-->|"Credentials / JWT"| P1
+    U <-->|"Requests / Responses"| P3
 
-    P1 -->|Identity context| P2
-    P1 -->|Authorized session| P3
+    IOT <-->|"Telemetry / RPC"| P4
 
-    P2 <-->|Entity records| D2
-    P1 <-->|Identity records| D1
+    %% DATABASE DATA FLOWS
 
-    U <-->|Requests / Responses| P3
-    P3 <-->|Management requests| P2
-    P3 <-->|Telemetry / Alarms| D3
+    P1 <-->|"Local user records"| D1
+    P2 <-->|"Users / Roles"| D1
+    P2 <-->|"Entity records"| D2
+    P4 <-->|"Device credentials"| D2
+    P5 <-->|"Telemetry / Alarms"| D3
+    P3 <-->|"Dashboard data"| D3
+    P3 <-->|"Configuration / Audit"| D4
+    P5 <-->|"Rule chains"| D4
 
-    DEV <-->|Telemetry / RPC| P4
-    P4 <-->|Device credentials| D2
-    P3 -->|Control requests| P4
+    %% INTEGRATION FLOWS
 
-    P4 -->|Authenticated messages| P5
-    P5 <-->|Rule configuration| D2
-    P5 -->|Processed telemetry| D3
-    P5 -->|Alarm events| P6
+    P5 <-->|"Integration data"| SVC
 
-    P6 <-->|Alarm records| D3
-    P6 -->|Notifications| SVC
-    P5 <-->|Integration data| SVC
+    %% STYLING
 
-    classDef external fill:#e8eaf6,stroke:#3949ab,color:#111827
-    classDef process fill:#e0f2f1,stroke:#00796b,color:#111827
-    classDef datastore fill:#fff3cd,stroke:#b8860b,color:#111827
-    classDef identity fill:#ede9fe,stroke:#7c3aed,color:#111827
-    classDef integration fill:#fce7f3,stroke:#be185d,color:#111827
+    classDef entity fill:#E8EAF6,stroke:#6366F1,color:#111827
+    classDef process fill:#E0F2F1,stroke:#00897B,color:#111827
+    classDef store fill:#FFF3CD,stroke:#B8860B,color:#111827
+    classDef service fill:#F3E8FF,stroke:#9333EA,color:#111827
 
-    class U,DEV external
-    class P1,P2,P3,P4,P5,P6 process
-    class D1,D2,D3 datastore
-    class ENTRA identity
-    class SVC integration
+    class U,IOT entity
+    class P1,P2,P3,P4,P5 process
+    class D1,D2,D3,D4 store
+    class SVC service
 
-    style USERS fill:#f8fafc,stroke:#dc2626,stroke-dasharray:6 4
-    style IOT fill:#fffbeb,stroke:#dc2626,stroke-dasharray:6 4
-    style APP fill:#f0fdfa,stroke:#dc2626,stroke-dasharray:6 4
-    style IDP fill:#faf5ff,stroke:#dc2626,stroke-dasharray:6 4
-    style DB fill:#fffbeb,stroke:#dc2626,stroke-dasharray:6 4
-    style EXT fill:#fdf2f8,stroke:#dc2626,stroke-dasharray:6 4
+    style TB01 fill:#F8FAFC,stroke:#EF4444,stroke-dasharray:5 5
+    style TB02 fill:#FFFBEB,stroke:#EF4444,stroke-dasharray:5 5
+    style TB03 fill:#F0FDFA,stroke:#EF4444,stroke-dasharray:5 5
+    style TB04 fill:#FFFBEB,stroke:#EF4444,stroke-dasharray:5 5
+    style TB05 fill:#FAF5FF,stroke:#EF4444,stroke-dasharray:5 5
