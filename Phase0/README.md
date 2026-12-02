@@ -1,3 +1,3 @@
 # Phase 0
 
-![Phase 0 Baseline Architecture](phase0-Baseline.jpg)
+![Phase 0 Baseline Architecture](Phase0-Baseline.jpg)
