@@ -149,8 +149,6 @@ The following frameworks and regulatory requirements shall be evaluated for appl
 
 Formal applicability shall be determined according to contractual obligations, information classification and regulatory scope.
 
-The Highly Confidential organizational classification does not automatically constitute a U.S. government classified information designation.
-
 ## 📊 Business Risk Appetite
 
 The organization maintains a very low appetite for cybersecurity, operational and regulatory risks while encouraging technological innovation and advanced security capabilities.
