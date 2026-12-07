@@ -111,24 +111,24 @@ Entry points represent interfaces through which human users, devices and externa
 | EP-11 | Kafka Interface | Authenticated TLS | Private distributed messaging |
 | EP-12 | AI Integration | HTTPS / API | Authorized workload access |
 
-## 📥 Application Entry Points
+## 📤 Application Exit Points
 
-Entry points represent interfaces through which human users, devices and external systems interact with the application and its supporting infrastructure.
+Exit points represent interfaces through which information leaves an application process or crosses a defined trust boundary.
 
-| ID | Entry Point | Protocol / Port | Target Requirement |
+| ID | Exit Point | Destination | Information Transferred |
 |---|---|---|---|
-| EP-01 | Web Interface | HTTP 8080 / HTTPS 443 | Public HTTPS |
-| EP-02 | REST API | HTTP 8080 / HTTPS 443 | Secured API access |
-| EP-03 | WebSocket | WS / WSS | WSS |
-| EP-04 | MQTT Telemetry | TCP 1883 | Disable unencrypted MQTT |
-| EP-05 | Secure MQTT | TCP 8883 | MQTTS and strong machine authentication |
-| EP-06 | HTTP Device API | HTTP / HTTPS | Enable only when required |
-| EP-07 | CoAP Transport | UDP / DTLS | Disable unless required |
-| EP-08 | OIDC Callback | HTTPS 443 | Entra ID integration |
-| EP-09 | Infrastructure Management | SSM / HTTPS 443 | Federated VDI or PAW access |
-| EP-10 | PostgreSQL Interface | TCP 5432 | Private encrypted communication |
-| EP-11 | Kafka Interface | Authenticated TLS | Private distributed messaging |
-| EP-12 | AI Integration | HTTPS / API | Authorized workload access |
+| XP-01 | Web Responses | User browser | Dashboards and operational information |
+| XP-02 | REST API Responses | API clients | Entities, telemetry and metadata |
+| XP-03 | WebSocket | Browser or API client | Real-time operational information |
+| XP-04 | MQTT Responses | IoT devices | Acknowledgements and device communication |
+| XP-05 | RPC | IoT devices | Remote commands |
+| XP-06 | Database Communication | PostgreSQL | Persistent application information |
+| XP-07 | Email Notifications | SMTP service | Operational alarms and notifications |
+| XP-08 | Webhooks | External services | Configured event information |
+| XP-09 | OIDC Communication | Microsoft Entra ID | Authentication information |
+| XP-10 | Security Log Forwarding | Microsoft Sentinel | Security and audit events |
+| XP-11 | Backup Operations | AWS recovery services | Application and database information |
+| XP-12 | AI Integration | Predictive maintenance platform | Operational telemetry |
 
 ## 🔐 Identity & Authorization Model
 
