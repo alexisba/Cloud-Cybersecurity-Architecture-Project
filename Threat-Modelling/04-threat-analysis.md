@@ -68,15 +68,9 @@ These are planning assumptions, not evidence of active targeting.
 | 4.0 | Telemetry and RPC Management |
 | 5.0 | Rule Engine and Alarm Management |
 
-## 🔎 STRIDE Classification
-
-| S | T | R | I | D | E |
-|---|---|---|---|---|---|
-| Spoofing | Tampering | Repudiation | Information Disclosure | Denial of Service | Elevation of Privilege |
-
 ## 📊 Proposed Risk Assessment Matrix
 
-**Risk score = Likelihood × Business Impact.** Inherent risk assumes no mitigating controls; expected residual risk assumes the specified target controls are implemented and effective, except where architectural limitations remain unresolved. Neither is a measured probability or validated residual risk.
+**Risk score = Likelihood × Business Impact.** Inherent risk assumes no mitigating controls; expected residual risk assumes the specified target controls are implemented and effective, except where architectural limitations remain unresolved.
 
 | Score | Likelihood | Business impact |
 |---|---|---|
@@ -100,8 +94,6 @@ These are planning assumptions, not evidence of active targeting.
 | 🟡 Medium | 5–11 |
 | 🟠 High | 12–19 |
 | 🔴 Critical | 20–25 |
-
-Scores are expressed as L × I = score (rating). Impact is conservatively held constant unless a reduction is justified. Likelihood values are illustrative engineering judgments, not empirical estimates. Risk appetite and acceptance thresholds require business approval.
 
 ## 🛡️ Consolidated Threat Assessment Matrix
 
@@ -144,7 +136,11 @@ Scores are expressed as L × I = score (rating). Impact is conservatively held c
 | TB03 / TB04 | All processes | TH-35: Recovery asset compromise — T1490 Inhibit System Recovery | T/D | 4 × 5 = 20 (Critical) | Vault Lock, isolated backups, KMS, restoration testing | 1 × 5 = 5 (Medium) | Recovery objective violation |
 | TB03 / TB04 | All processes | TH-36: Ransomware impact — T1486 Data Encrypted for Impact | T/D | 4 × 5 = 20 (Critical) | EDR, isolation, least privilege, immutable backups | 2 × 5 = 10 (Medium) | Operational disruption and information loss |
 
-## 📈 Risk Distribution
+## 🔮 Future Scope
+
+AI predictive maintenance, third-party AI agents and GCP optimization are excluded from the current scoring baseline. Reassess once their architecture and information flows are defined.
+
+## 📈 Risk Summary
 
 | Rating | Inherent | Expected residual |
 |---|---:|---:|
@@ -152,18 +148,6 @@ Scores are expressed as L × I = score (rating). Impact is conservatively held c
 | High | 6 | 8 |
 | Medium | 0 | 25 |
 | Low | 0 | 3 |
-
-## ⚠️ Architectural Constraints and Validation
-
-- **Authorization:** TH-05, TH-09, TH-12 and TH-13 remain High because external enforcement across web, REST, WebSocket and RPC is not yet demonstrated. OIDC alone does not solve CE permission limitations.
-- **Availability:** TH-06, TH-10, TH-17 and TH-20 remain High. Five-nines availability permits approximately 5 minutes 15 seconds of annual downtime. A 60-minute recovery exceeds that allowance by approximately 11.4 times. CE single-active-instance constraints, failover and Kafka compatibility require validation; Multi-AZ infrastructure alone is insufficient.
-- **Control assumptions:** PKI, DLP, EDR, immutable logging, external authorization and recovery isolation are proposed capabilities, not verified deployments. NLB and ALB do not independently provide end-to-end machine authentication or authorization.
-- **Risk acceptance:** No risk is accepted solely because its projected score is lower. Actual residual risk requires evidence of implementation, effectiveness and business approval.
-- **Compliance:** Technology selection does not establish SOX or DoD compliance.
-
-## 🔮 Future Scope
-
-AI predictive maintenance, third-party AI agents and GCP optimization are excluded from the current scoring baseline. Reassess once their architecture and information flows are defined.
 
 ## 📚 References
 
