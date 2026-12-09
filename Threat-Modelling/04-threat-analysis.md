@@ -148,14 +148,3 @@ AI predictive maintenance, third-party AI agents and GCP optimization are exclud
 | High | 6 | 8 |
 | Medium | 0 | 25 |
 | Low | 0 | 3 |
-
-## 📚 References
-
-- [MITRE ATT&CK Enterprise](https://attack.mitre.org/matrices/enterprise/)
-- [MITRE ATT&CK ICS](https://attack.mitre.org/matrices/ics/)
-- [CISA Cybersecurity Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories)
-- [CISA Critical Manufacturing Sector](https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/critical-manufacturing-sector)
-- [NSA Cybersecurity](https://www.nsa.gov/Cybersecurity/)
-- [AWS Security Bulletins](https://aws.amazon.com/security/security-bulletins/)
-- [Microsoft Security Insider](https://www.microsoft.com/en-us/security/security-insider)
-- [ThingsBoard Security Advisories](https://github.com/thingsboard/thingsboard/security)
