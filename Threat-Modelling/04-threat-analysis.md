@@ -54,11 +54,11 @@ These are planning assumptions, not evidence of active targeting.
 
 | Boundary | Scope |
 |---|---|
-| TB01 — External Users | Administrators, customer users and API clients |
-| TB02 — IoT Environment | Devices and gateways |
-| TB03 — ThingsBoard CE | Five logical application processes |
-| TB04 — RDS PostgreSQL | D1 Users and Roles; D2 Entities and Device Credentials; D3 Telemetry and Alarms; D4 Configurations and Audit Logs |
-| TB05 — External Services | Email, SMS, collaboration services and webhooks |
+| TB01 — External Users   | Administrators, customer users and API clients |
+| TB02 — IoT Environment     | Devices and gateways |
+| TB03 — ThingsBoard CE   | Five logical application processes |
+| TB04 — RDS PostgreSQL      | D1 Users and Roles; D2 Entities and Device Credentials; D3 Telemetry and Alarms; D4 Configurations and Audit Logs |
+| TB05 — External Services     | Email, SMS, collaboration services and webhooks |
 
 | Process | Name |
 |---|---|
